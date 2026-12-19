@@ -1,0 +1,14 @@
+# One spec per worker. If this gets as long as the code would be,
+# have the strong model write the code instead.
+
+goal: Add cursor pagination to GET /orders
+may_edit:
+  - src/orders/list.ts
+  - tests/orders/list.test.ts
+read_first:
+  - docs/api-conventions.md
+  - src/users/list.ts # example to follow
+done_when: npm test -- orders && npm run typecheck
+do_not:
+  - change the response schema
+  - add dependencies
